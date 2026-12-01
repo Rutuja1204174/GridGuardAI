@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GridGuard AI - Dashboard</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+</head>
+<body>
+  <header>
+    <h1>⚡ GridGuard AI</h1>
+    <div><span id="who" class="muted"></span> <a href="/logout" class="btn-link">Logout</a></div>
+  </header>
+
+  <main>
+    <section class="cards">
+      <div class="card"><div class="label">Packets Scanned</div><div class="value" id="scanned">0</div></div>
+      <div class="card"><div class="label">Total Alerts</div><div class="value" id="total">0</div></div>
+      <div class="card"><div class="label">Model Accuracy (10-fold CV)</div><div class="value" id="acc">-</div></div>
+      <div class="card"><div class="label">DoS / FDI / Unauth</div><div class="value" id="split">0 / 0 / 0</div></div>
+    </section>
+
+    <section class="grid2">
+      <div class="panel"><h3>Live Packet Rate (per node reading)</h3><canvas id="lineChart" height="130"></canvas></div>
+      <div class="panel"><h3>Attack Distribution</h3><canvas id="pieChart" height="130"></canvas></div>
+    </section>
+
+    <section class="panel" id="simPanel">
+      <h3>Simulate Attack</h3>
+      <button onclick="sim('DOS')">DoS</button>
+      <button onclick="sim('FDI')">False Data Injection</button>
+      <button onclick="sim('UNAUTHORIZED')">Unauthorized Access</button>
+      <button class="secondary" onclick="sim('NORMAL')">Normal Traffic</button>
+      <span id="simResult" class="muted"></span>
+    </section>
+
+    <section class="grid2b">
+      <div class="panel">
+        <h3>Alerts <select id="sevFilter" onchange="loadAlerts()">
+          <option value="">All</option><option>CRITICAL</option><option>HIGH</option><option>MEDIUM</option><option>LOW</option></select></h3>
+        <div class="table-wrap">
+          <table><thead><tr><th>ID</th><th>Node</th><th>Type</th><th>Severity</th><th>Conf.</th><th>Time</th><th>Status</th></tr></thead>
+          <tbody id="alertBody"></tbody></table>
+        </div>
+      </div>
+
+      <div class="panel" id="chatPanel">
+        <h3>🤖 AI Security Assistant</h3>
+        <div id="chatLog" class="chat-log"></div>
+        <div class="chat-input">
+          <input id="chatInput" placeholder="e.g. Why was node 14 flagged?" onkeydown="if(event.key==='Enter')sendChat()">
+          <button onclick="sendChat()">Send</button>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script src="/js/app.js"></script>
+</body>
+</html>

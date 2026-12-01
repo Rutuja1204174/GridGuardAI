@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GridGuard AI - Login</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="login-body">
+  <form class="login-card" method="post" action="/login">
+    <h1>⚡ GridGuard AI</h1>
+    <p class="muted">Smart Grid Cybersecurity Platform</p>
+    <div id="err" class="error" style="display:none">Invalid username or password.</div>
+    <label>Username</label><input name="username" required autofocus>
+    <label>Password</label><input name="password" type="password" required>
+    <button type="submit">Sign in</button>
+    <p class="muted small">Demo: admin/admin123 · analyst/analyst123 · operator/operator123</p>
+  </form>
+  <script>if (location.search.includes('error')) document.getElementById('err').style.display = 'block';</script>
+</body>
+</html>
